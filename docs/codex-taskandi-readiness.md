@@ -84,5 +84,4 @@ checks ran. No live ownership or account-isolation assertion is inferred from it
    and record its actual revision-linked outcome in V1.
 
 Setup, recovery and rollback: `codex-development.md`, `mac-build-protocol.md`,
-`taskandi-client.md`, and MANUAL-TESTS Test 56. Canonical run audit:
-`.vss/sessions/2026-09-12T05-22-55Z.md`.
+`taskandi-client.md`, and MANUAL-TESTS Test 56.

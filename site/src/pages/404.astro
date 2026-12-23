@@ -1,0 +1,33 @@
+---
+// Served by Cloudflare Pages for any unknown path (dist/404.html).
+import { frontmatter as copy } from '../content/home.md';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Page not found – {copy.title}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+  :root { --bg: #0c0f16; --text: #eef1f6; --muted: #98a0b3; --accent: #f0a13a; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { min-height: 100%; display: grid; place-content: center; text-align: center; padding: 2rem; }
+  svg { display: block; margin: 0 auto 1rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  p { color: var(--muted); margin: 0 0 1.5rem; }
+  a { color: var(--accent); }
+  a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <svg width="72" height="72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 -65 365 365"><path d="M163.09 174.94 C-76.91 -9.06 195.09 15.94 77.09 93.94 C-19.86 158.02 72.09 253.94 140.09 154.94 C223.95 32.85 329.09 154.94 329.09 154.94 C329.09 154.94 250.09 238.94 163.09 174.94" fill="none" stroke="#56C1FF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>Page not found</h1>
+  <p>There's nothing at this address.</p>
+  <a href="/">Back to {copy.title}</a>
+</main>
+</body>
+</html>

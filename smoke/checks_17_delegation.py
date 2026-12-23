@@ -977,12 +977,15 @@ def test_codex_allow_docs():
     check("[codex] Test 54 case (d) expects NO mount and exactly ONE warning naming vibe codex allow",
           "exactly ONE warning line, naming `vibe codex allow`" in test54_flat, "")
 
-    todo = (REPO / "TODO.md").read_text()
-    check("[codex] TODO.md closes the registry clause of the container-writable-filesystem entry",
-          "SHIPPED (task_045, CHANGELOG)" in todo, "")
-    check("[codex] TODO.md re-files the three still-open guard-gated follow-ups",
-          "auth.json" in todo and "/learnings" in todo and "/zotero" in todo and
-          "/repos/*/.vibe-allow-codex" in todo, "")
+    # TODO.md is the maintainer's private backlog: absent from a public clone.
+    todo_path = REPO / "TODO.md"
+    if todo_path.exists():
+        todo = todo_path.read_text()
+        check("[codex] TODO.md closes the registry clause of the container-writable-filesystem entry",
+              "SHIPPED (task_045, CHANGELOG)" in todo, "")
+        check("[codex] TODO.md re-files the three still-open guard-gated follow-ups",
+              "auth.json" in todo and "/learnings" in todo and "/zotero" in todo and
+              "/repos/*/.vibe-allow-codex" in todo, "")
 
 
 # ── task_052 AC6: delegate usage ledger ─────────────────────────────────────

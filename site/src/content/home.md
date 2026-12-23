@@ -17,7 +17,7 @@ hero:
   sub_install: Free and open source. Clone it, run vibe, and the README walks you through the rest.
   sub_register: Not a developer? We'll email you when Vibe&I arrives as a ready-to-run app.
   sub_andeye: From the maker of Time&I – automatic time tracking for your Mac.
-  fineprint: In development – built on the same open-core values as everything andeye makes.
+  fineprint: In beta – built on the same open-core values as everything andeye makes.
   see_demo_label: "▾ watch a session run – click the commands yourself"
 journey:
   eyebrow: The demo
@@ -47,7 +47,7 @@ journey:
             - { role: vibe, text: "   path    : ~/code/yourproject" }
             - { role: vibe, text: "   github  : you/yourproject", step: 1 }
             - { role: vibe, text: "   hooks   : tool-call guards + idle bell" }
-            - { role: vibe, text: "   extras  : 12 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents" }
+            - { role: vibe, text: "   extras  : 14 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents" }
             - { role: guard, text: "Firewall verification passed - unable to reach https://example.com as expected", step: 2 }
             - { role: claude, tone: note, text: "already signed in with your Claude subscription – nothing to re-enter", step: 3 }
             - { role: claude, text: "ready – what shall we build?", step: 4 }
@@ -200,7 +200,7 @@ journey:
           desc: out through the one-repo PAT
           checklist:
             - the pre-push guard re-scans the outgoing range for secrets on the way out
-            - pushes with the repo's own fine-grained PAT – one repo per token is the whole blast radius
+            - pushes with the repo's own fine-grained PAT – one repo per token, so only this repo and any shared repos you've declared are in reach
             - docs and CHANGELOG travel in the same commit
           lines:
             - { cmd: true, sh: true, text: "git push" }
@@ -267,7 +267,7 @@ who:
   eyebrow: Who it's for
   h2: For developers first
   lede: Vibe&I is for developers first – but we'd also welcome feedback from non-coding experts who know exactly what they want.
-status: In development – built on the same open-core values as everything andeye makes.
+status: In beta – built on the same open-core values as everything andeye makes.
 footer: andeye Ltd, Scotland
 ---
 

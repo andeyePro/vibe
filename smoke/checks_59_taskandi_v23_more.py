@@ -610,7 +610,11 @@ def test_v23_ac16_fixtures_docs_limits() -> None:
     for word in ("negotiat", "request_id", "sentBody", "seq", "next-task --task", "`at`", "limits"):
         _check(f"{_T} AC16: docs/taskandi-client.md has a v2.3 section covering {word!r}", word.lower() in sect.lower(), "")
     cl = (_REPO / "CHANGELOG.md").read_text()
-    _check(f"{_T} AC16: CHANGELOG.md has a task_066 / v2.3 entry near the top", "v2.3" in cl[:6000] and "066" in cl[:6000], "")
+    # Not "in the first 6,000 characters": every later CHANGELOG entry pushed
+    # it down, so this broke on unrelated commits (2026-12-23). One entry must
+    # name both.
+    entries = [e for e in cl.split("\n- [") if "v2.3" in e and "066" in e]
+    _check(f"{_T} AC16: CHANGELOG.md has a task_066 / v2.3 entry", bool(entries), "")
     mt = (_REPO / "MANUAL-TESTS.md").read_text()
     for n in (69, 70):
         m = re.search(rf"### Test {n}:.*?(?=\n### Test \d+:|\Z)", mt, re.S)

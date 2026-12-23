@@ -1,8 +1,7 @@
 # Codex integration plan (phase 1a close-out and phase 1b)
 
 Branch `astra`. Written 2026-09-11 by the `/vsss` run, reviewed once by GPT-6
-Astra (its five BLOCKING findings and five WARNINGS are folded in below and
-recorded verbatim in `.vss/sessions/2026-09-11T17-11-32Z.md`). Every Codex fact
+Astra (its five BLOCKING findings and five WARNINGS are folded in below). Every Codex fact
 is cited to the release tag of the installed binary or to its `--help`, never
 assumed. Scope per Martin's decisions of 2026-09-10
 (`/brain2/andeye/vibe-ChatGPT.md` § 10): `/vs`, `/vss`, `/vsss` in both

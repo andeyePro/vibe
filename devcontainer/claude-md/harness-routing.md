@@ -10,4 +10,4 @@ The user should only ever need to prompt; you propose the right harness. Explici
 - **Recurring/polling-shaped** ("check X every ...", "keep an eye on ..."): `/loop` (in-session, machine on) or Claude Code's `/schedule` Routines (cloud, subscription-included, ≥1 h cadence) — pick by whether the Mac stays awake.
 - **Model routing**: never dispatch a credit-billed model (Fable 5) without explicit user consent; subscription tiers per `/vs § Model economy` (haiku mechanical, sonnet generation, opus judgment). Monthly spend/quota questions → `/budget`.
 
-Calibrate offers to Martin's asking-discipline: at most one routing suggestion per task, made at the start, never mid-flow.
+Calibrate offers to the user's asking-discipline: at most one routing suggestion per task, made at the start, never mid-flow.

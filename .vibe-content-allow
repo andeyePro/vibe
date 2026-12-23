@@ -10,12 +10,12 @@
 # credentials or a live host this repo depends on.
 
 # Hygiene-doc example PII.
-/Users/martin/
+/Users/<you>/
 /Users/<your-name>/
 /Users/<name>/
-mcomz\.local
-pi02\.local
-192\.168\.0\.96
+devbox\.local
+pi\.local
+192\.168\.1\.50
 
 # Claude Code's own runtime-config filename (.claude/settings.local.json,
 # referenced throughout project-hygiene.md) — a false positive against the

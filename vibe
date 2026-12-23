@@ -8038,7 +8038,7 @@ echo "     project : $PROJECT_NAME"
 echo "     path    : $WORKSPACE"
 [ -n "$GITHUB_REPO" ] && echo "     github  : $GITHUB_REPO"
 echo "     hooks   : tool-call guards + idle bell"
-echo "     extras  : 12 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents"
+echo "     extras  : 14 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents"
 # Language profile (task_040): silent when no profile is selected — the
 # profile-less launch stays byte-identical to before this feature.
 [ -n "$PROFILE" ] && echo "  ◆ profile: $PROFILE ($IMAGE_TAG)"

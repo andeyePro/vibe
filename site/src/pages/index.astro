@@ -29,6 +29,16 @@ const stepLines = Object.fromEntries(
 <title>{copy.title} – {copy.tagline}</title>
 <meta name="description" content={copy.description} />
 <link rel="canonical" href="https://vibe.andeye.com/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#0c0f16" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vibe&amp;I" />
+<meta property="og:url" content="https://vibe.andeye.com/" />
+<meta property="og:title" content={`${copy.title} – ${copy.tagline}`} />
+<meta property="og:description" content={copy.description} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={`${copy.title} – ${copy.tagline}`} />
+<meta name="twitter:description" content={copy.description} />
 <style>
   :root {
     --bg: #0c0f16;

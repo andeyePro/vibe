@@ -640,6 +640,7 @@ def test_learning_marker_walk_stops_at_home() -> None:
             r = run(
                 ["bash", str(VIBE), "learn", "pattern"],
                 env=env,
+                cwd=home,  # start inside $HOME: a clone under /tmp would see the marker itself
                 input="y\n",
             )
             check("[learn] AC11 walk stops at $HOME, marker above doesn't block",

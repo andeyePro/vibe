@@ -30,7 +30,7 @@ vibe
 - [ ] Displays: "🚀 vibe session starting"
 - [ ] Project path shown correctly
 - [ ] Banner includes `hooks : tool-call guards + idle bell`
-- [ ] Banner includes `extras  : 12 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents`
+- [ ] Banner includes `extras  : 14 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents`
 - [ ] Container builds (first run only)
 - [ ] Claude Code launches in the container
 - [ ] Can interact with Claude Code
@@ -1871,6 +1871,8 @@ The Claude checks above remain unchanged.
 ### Test 60: Agents know their capabilities and use the Mac account
 
 Offline tests (`smoke/checks_37_capabilities.py`) cover the inventory and the nudge's matching. This checks the live behaviour.
+
+Partly run 2026-12-23 on a Mac: items 1 and 2 pass for web and folder renders; `--screen` needs Screen Recording granted to `sshd-keygen-wrapper` on the account first.
 
 - [ ] In a new session on a Mac with the account set up, `!vibe-capabilities` lists the Mac account first with `port 22 open`, and `!vibe-capabilities --setup mac-account` ends with "declared as <account>".
 - [ ] `!vibe-shot --check` prints "is ready" (after `npm i -g playwright && npx playwright install chromium` on the account); `!vibe-shot https://example.org --viewport 390x844` prints a PNG path under `.vibe/shots/`, and opening it shows the page at phone width. `!vibe-shot site/dist` (any built folder) shows its index page. With Xcode installed: `!vibe-shot --sim` returns a Simulator home screen. With the account logged in on the display: `!vibe-shot --screen --app Calculator` shows Calculator.

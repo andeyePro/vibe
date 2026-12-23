@@ -11,7 +11,7 @@ When SSH (or scp / rsync-over-ssh / sftp) is the right way to make
 progress:
 
 1. State the concrete action you'd take. One line, with the literal
-   command. Example: `ssh pi02.local 'tail -n 50 /var/log/syslog'`.
+   command. Example: `ssh pi.local 'tail -n 50 /var/log/syslog'`.
 2. Ask permission inline. Light touch — "OK?", "shall I?", "want me to
    run this?". Same turn, same message.
 3. If the user says yes (or any clear permission word — "y", "go", "do

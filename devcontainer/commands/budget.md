@@ -92,7 +92,7 @@ PYBUDGET
 
 ## Reporting
 
-- Lead with the two numbers Martin actually decides on: **estimated credit spend this month** (money) and **subscription output tokens this month** (quota pressure). Then the per-model table, then the three-constraint footer in one line each.
+- Lead with the two numbers the user actually decides on: **estimated credit spend this month** (money) and **subscription output tokens this month** (quota pressure). Then the per-model table, then the three-constraint footer in one line each.
 - If the month's Fable tokens are all dated before 8 Jul 2026, note they fell in the free window and the credit estimate for them is $0 (the script prices all Fable tokens; subtract the pre-cutover portion when it matters).
 - When asked "should I downgrade Max→Pro", compare month subscription usage against ~5× headroom: sustained heavy use of the all-model weekly pool argues for keeping Max; a mostly-idle month argues Pro + credits. Give a recommendation, not a survey.
 

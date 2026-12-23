@@ -155,7 +155,7 @@ const launchLinesJSON = JSON.stringify(linesFor('launch'));
 check('everyday-launch banner quotes the launcher, in its own field order (project/path/github/hooks/extras)',
   ['\u{1F680} vibe session starting', 'project : ', 'path    : ', 'github  : ',
    'hooks   : tool-call guards + idle bell',
-   'extras  : 12 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents']
+   'extras  : 14 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents']
     .every((s) => inBothIn(s, launchLines, launcher)));
 check('everyday-launch chip keeps the firewall verification pin, verbatim from init-firewall.sh',
   inBothIn('Firewall verification passed - unable to reach https://example.com as expected', launchLines, firewall));
@@ -199,7 +199,7 @@ check(`every chip's line "step" values are contiguous 1..checklist length (${chi
 check('launch banner fields are the launcher\'s own (project/github/hooks/extras)',
   ['\u{1F680} vibe session starting', 'project : ', 'github  : ',
    'hooks   : tool-call guards + idle bell',
-   'extras  : 12 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents']
+   'extras  : 14 commands (/vs /vss /vsss /wide /learn /budget …) · 5 agents']
     .every((s) => inBoth(s, launcher)));
 check('PAT wording quotes the launcher (Token saved / not asked again)',
   inBoth("Token saved - you won't be asked again for this repo", launcher));
@@ -424,6 +424,19 @@ check('marker seek/listen wiring is present (seek({marker...}) and a "marker" ev
   /seek\(\{\s*marker/.test(html) && /addEventListener\(\s*["']marker["']/.test(html));
 check('a chip click before the player has loaded triggers the load then seeks (loadPlayer referenced from the click handler)',
   /function\s+loadPlayer/.test(html) && /loadPlayer\(\)\.then/.test(html) && html.includes('vibeCast.seekChip(id)'));
+
+// launch-review 2026-12-18: favicon, share-card metadata, and a 404 page.
+check('favicon linked and shipped', html.includes('rel="icon" href="/favicon.svg"')
+  && existsSync(new URL('./dist/favicon.svg', import.meta.url)));
+check('Open Graph title/description/url present',
+  /property="og:title"/.test(html) && /property="og:description"/.test(html)
+  && html.includes('property="og:url" content="https://vibe.andeye.com/"'));
+check('404 page built, noindex, links home', (() => {
+  const p = new URL('./dist/404.html', import.meta.url);
+  if (!existsSync(p)) return false;
+  const h = readFileSync(p, 'utf8');
+  return /name="robots" content="noindex"/.test(h) && h.includes('href="/"');
+})());
 
 if (failures) {
   console.error(`\n${failures} check(s) failed`);

@@ -664,8 +664,6 @@ def test_profiles_ac12_docs() -> None:
         todo_text = TODO_MD.read_text()
         check("[profiles] AC12: TODO.md item 5 collapses with task_040 pointer",
               "mechanism + `python` shipped (task_040)" in todo_text, "")
-    else:
-        check("[profiles] AC12: TODO.md exists", False, str(TODO_MD))
 
     if CHANGELOG_MD.exists():
         changelog_text = CHANGELOG_MD.read_text()

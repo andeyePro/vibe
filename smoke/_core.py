@@ -233,7 +233,6 @@ def run_supervisor_tests(tests: list) -> None:
 
 
 VERSION_FILE = REPO / "VERSION"
-WEB_VIBE_ANDEYE_MD = REPO / "web" / "vibe-andeye.md"
 
 
 def _run_ensure_docker_hints_off(home: Path):
@@ -910,7 +909,7 @@ TASK022_CORPUS: list[tuple[str, list[tuple[str, str]]]] = [
     ("Server ip 172.20.5.9 today", [("WARN", "rfc1918-ip")]),
     ("Server ip 192.168.50.7 today", [("WARN", "rfc1918-ip")]),
     ("Server ip 169.254.1.2 today", [("WARN", "rfc1918-ip")]),
-    ("Path is /Users/martin/project file", [("WARN", "home-path")]),
+    ("Path is /Users/sam/project file", [("WARN", "home-path")]),
     ("Path is /home/alice/project file", [("WARN", "home-path")]),
     ("Path is /home/node/project file", []),  # node excluded
     ("Path is /Users/root/project file", []),  # root excluded
@@ -1343,7 +1342,9 @@ def _task034_run_install(src_text: str, home: Path, darwin_shim: Path) -> str:
     (home / ".vibe" / "config").write_text('VIBE_PROJECTS_DIR="%s/Projects"\n' % home)
     env = {
         "HOME": str(home),
-        "PATH": f"{darwin_shim}{os.pathsep}{stub}{os.pathsep}{os.environ.get('PATH', '')}",
+        # ~/bin on PATH: the later path_help notice stays silent, so this keeps
+        # comparing what it always did.
+        "PATH": f"{darwin_shim}{os.pathsep}{stub}{os.pathsep}{home}/bin{os.pathsep}{os.environ.get('PATH', '')}",
     }
     r = run(["bash", str(script)], env=env, cwd=home)
     return (r.stdout + r.stderr).replace(str(home), "<HOME>")
@@ -1432,7 +1433,6 @@ __all__ = [
     'VSS_MD',
     'VS_MD',
     'WEB_RESEARCH_MD',
-    'WEB_VIBE_ANDEYE_MD',
     'WORKSPACE_IS_THE_REPO_MD',
     'WRITE_ENV_HINT',
     '_EXTRAS_SCRATCH_HOME',

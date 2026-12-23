@@ -15,12 +15,12 @@ These are auto-excluded by vibe's managed `.gitignore` block. If you see them in
 
 ## Don't commit setup-specific notes in shared repos
 
-Files containing personal-machine specifics — local IP addresses, hostname like `mcomz.local` or `pi02.local`, your user path `/Users/martin/...`, your network subnet — should NOT land in a repo that goes upstream. Reviewers will flag them as "too specific to your setup".
+Files containing personal-machine specifics — local IP addresses, hostname like `devbox.local` or `pi.local`, your user path `/Users/<you>/...`, your network subnet — should NOT land in a repo that goes upstream. Reviewers will flag them as "too specific to your setup".
 
-Examples that triggered the rule (AEP-Plugin PR #16):
+Examples of the pattern (illustrative):
 
-- `pi02-setup-notes.md` containing "Pi is running at 192.168.0.96 on the andeye WiFi"
-- README sections referencing your specific Pioreactor IP
+- `pi-setup-notes.md` containing "Pi is running at 192.168.1.50 on the home WiFi"
+- README sections referencing your specific device's IP
 
 If you must keep such notes in the repo for your own reference, gitignore them (`/.local-notes/` or similar) or move them to a separate scratchpad outside the repo.
 
@@ -47,7 +47,7 @@ Before staging files for an upstream-bound commit, scan for:
 - Local IP addresses (`192.168.x.x`, `10.x.x.x`, `169.254.x.x`)
 - Hostnames that aren't your project's (`*.local`, your home WiFi name)
 - Runtime artifacts (`.claude/settings.local.json`, `.vibe/`, `*.tokens`, `.env*`)
-- Setup-specific notes files (`pi02-setup-notes.md`, `my-laptop-config.md`)
+- Setup-specific notes files (`pi-setup-notes.md`, `my-laptop-config.md`)
 - System-patching scripts not gated by explicit user consent
 
 If any of these are staged, prefer one of: gitignore them, move them to a scratchpad path outside the repo, or refactor them to be machine-agnostic.

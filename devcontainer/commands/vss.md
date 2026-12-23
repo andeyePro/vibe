@@ -7,7 +7,7 @@ Alias: `$vss …` is the same command (see `claude-md/dollar-prefix.md`).
 
 You are the top-level session model (Opus by default; Fable 5 if launched via `vibe --fable`). `/vss` runs autonomously: no mid-flow approvals from the user except when an item on the **hard-escalate list** is hit. The point is one bounded unit of work end-to-end without back-and-forth.
 
-`$ARGUMENTS` may be empty (Mode A) or a task brief (Mode B). `--wide` (`--narrow` to force off) passes through to whichever tool the planner picks — `/vs --wide`, or Mode A's parallel repo-scan below; see `wide.md` for caps. `--spec-first` also threads through to `/vs`, as does `--TDD`. It is not an escalate trigger — the harness does not abort; the checkpoint IS the escalation: the run ends at `/vs` Step 3b and waits for Martin. `/vss` never acts-as-user on spec approval — resume later with `/vs --approve <task-id>`.
+`$ARGUMENTS` may be empty (Mode A) or a task brief (Mode B). `--wide` (`--narrow` to force off) passes through to whichever tool the planner picks — `/vs --wide`, or Mode A's parallel repo-scan below; see `wide.md` for caps. `--spec-first` also threads through to `/vs`, as does `--TDD`. It is not an escalate trigger — the harness does not abort; the checkpoint IS the escalation: the run ends at `/vs` Step 3b and waits for the user. `/vss` never acts-as-user on spec approval — resume later with `/vs --approve <task-id>`.
 
 ## Hard-escalate list (inviolable in both modes)
 
@@ -28,7 +28,7 @@ If a hard-escalate item triggers, raise it via `AskUserQuestion` (watchdog-prote
 
 ## Acts-as-user defaults
 
-For everything NOT on the escalate list, default like Martin would:
+For everything NOT on the escalate list, default the way the user would:
 
 - Yes to commit after passing tests.
 - Yes to moving TODO entries from Open to Done.
@@ -41,7 +41,7 @@ For everything NOT on the escalate list, default like Martin would:
 - Single-line paragraphs (no hard wrap) in any markdown intended for him to paste.
 - Inside any subagent the executor dispatches, long build/test/ssh runs are foreground with `timeout: 600000`, never `run_in_background`: a backgrounded command's completion notification goes to the chair, not the subagent that launched it, so the subagent parks forever.
 
-Read `MEMORY.md` at start; surface relevant feedback memories into the planner brief so the plan matches Martin's preferences before any execution.
+Read `MEMORY.md` at start; surface relevant feedback memories into the planner brief so the plan matches the user's preferences before any execution.
 
 ## Mode A — no arguments
 
@@ -72,7 +72,7 @@ Read `MEMORY.md` at start; surface relevant feedback memories into the planner b
    - **Redirect**: if the user replies with anything ELSE (any text not matching the approval phrases above), abandon the announced item and follow the user's redirect verbatim. The redirect IS the new task; restart Mode A's decision flow against it.
    - **Cancel**: if the user types only `n`, `no`, `cancel`, `stop`, or `abort` (case-insensitive), abandon without executing the announced item AND without redirecting. Surface a one-line confirmation and stop.
 
-   Whichever branch fires, record the outcome in the session file's iter block as `auto-proceeded` / `user-approved-immediately` / `user-redirected-to <new task>` / `user-cancelled`. The wait-skip information surfacing in the announce is a hard requirement — Martin asked for it explicitly 2026-05-07; a regression silently dropping the instruction is a failure.
+   Whichever branch fires, record the outcome in the session file's iter block as `auto-proceeded` / `user-approved-immediately` / `user-redirected-to <new task>` / `user-cancelled`. The wait-skip information surfacing in the announce is a hard requirement — the maintainer asked for it explicitly 2026-05-07; a regression silently dropping the instruction is a failure.
 
 Mode A always does **exactly one item**, then stops. For autonomous looping use `/vsss`.
 
@@ -95,7 +95,7 @@ Dispatch `Agent(subagent_type: "general-purpose", model: "opus")` with this brie
 >
 > Also choose the `/vs` Generator tier (`--gen haiku|sonnet|opus`) per `/vs § Model economy`; never a credit-billed tier (hard-escalate) UNLESS this invocation carries `--fable-subagents`, in which case thread the grant through.
 >
-> Output: chosen mode, one-line rationale, and the literal command or flow the executor will run. Read `MEMORY.md` and apply Martin's preferences (intelligent caveman brevity, robust-100%-solutions-pre-alpha, no em dashes, concrete commands).
+> Output: chosen mode, one-line rationale, and the literal command or flow the executor will run. Read `MEMORY.md` and apply the user's recorded preferences (feedback memories and CLAUDE.md).
 >
 > Task: `$ARGUMENTS`
 
@@ -126,7 +126,7 @@ On completion:
 
 Created at repo root.
 
-- `.vss/sessions/<ISO8601-UTC-start>.md` — per-session detailed audit trail. **Committed.** One file per `/vss` or `/vsss` invocation. Format below. This is the canonical audit Martin reviews; do not skip writing it.
+- `.vss/sessions/<ISO8601-UTC-start>.md` — per-session detailed audit trail. **Committed.** One file per `/vss` or `/vsss` invocation. Format below. This is the canonical audit the user reviews; do not skip writing it.
 - `.vss/last-plan.md` — Mode B planner output for the most recent run. **Gitignored.** Useful for debugging when the executor goes off-track.
 
 `/vss` does not need any other state files. The chosen mode (`/vs`, `/sp`, etc.) brings its own state directory if applicable.
@@ -182,7 +182,7 @@ Default is no push. Always.
 
 `/vs` is rigorous adversarial review for one feature with verifiable criteria; `/sp` is Superpowers discipline applied broadly. Both expect the human to direct the flow turn-by-turn.
 
-`/vss` is the autonomous wrapper: pick the right tool, run it, decide in-flow the way Martin would. Use `/vss` to step away; use `/vs` or `/sp` directly to drive.
+`/vss` is the autonomous wrapper: pick the right tool, run it, decide in-flow the way the user would. Use `/vss` to step away; use `/vs` or `/sp` directly to drive.
 
 ## Optional task tracker
 

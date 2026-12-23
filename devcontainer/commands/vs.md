@@ -27,11 +27,11 @@ Spec Critic runs **once at task start**, before user approval. It does not re-ru
 
 ### Relation to canonical Architect/Writer/Reviewer
 
-Architect = Planner + Spec Critic; Writer = Generator; Reviewer = Tester/Reviewer + Evaluator. Audit: [`../../.vs/audits/architect-writer-reviewer.md`](../../.vs/audits/architect-writer-reviewer.md).
+Architect = Planner + Spec Critic; Writer = Generator; Reviewer = Tester/Reviewer + Evaluator.
 
 ## Model economy
 
-Principles (Martin): route by task class, not role prestige (Fable only for long-horizon work). Credit-billed models need explicit per-task consent (`CLAUDE.md § Non-goals`).
+Principles: route by task class, not role prestige (Fable only for long-horizon work). Credit-billed models need explicit per-task consent (`CLAUDE.md § Non-goals`).
 
 ### Lead and cost ceiling (2026-10-14)
 
@@ -242,7 +242,7 @@ On `pass` (by any rule path): append task to `TODO.md` Open, show final spec + `
 
 On Spec Critic `pass`, under `--spec-first`: commit `.vs/spec.md`, the `TODO.md` entry, and `tasks.json` with `implementation_status: "awaiting-approval"` in one commit. Print `vs --spec-first: spec awaiting approval (<task-id>)` plus a plain-English summary and `approve with: /vs --approve <task-id>`. END the run — No Generator dispatch happens until approval.
 
-Martin's edits to `.vs/spec.md` ARE the approved version: never require it byte-identical to the committed draft, and never re-run Spec Critic on it — spec edited at approval does not trigger the Rules' restart-at-cycle-1, because no cycle has run yet. Exception: an edit that raises the Model plan to a credit-billed tier needs a fresh ask before proceeding (§ Model economy).
+The user's edits to `.vs/spec.md` ARE the approved version: never require it byte-identical to the committed draft, and never re-run Spec Critic on it — spec edited at approval does not trigger the Rules' restart-at-cycle-1, because no cycle has run yet. Exception: an edit that raises the Model plan to a credit-billed tier needs a fresh ask before proceeding (§ Model economy).
 
 `/vs --approve [<task-id>]`: set `implementation_status: "in_progress"` and continue from Step 4 unchanged, reading whatever is on disk at `.vs/spec.md`. Omitted `<task-id>` picks the newest `awaiting-approval` task by default; if its spec is archived, it is un-archived first (§ Multi-task state convention). If no task is awaiting approval, print `no task is awaiting approval` and stop — nothing else happens.
 
@@ -303,7 +303,7 @@ Reviewer's brief:
 
 ### Step 5c — Panel review (`--panel [N]`, optional amplifier)
 
-Ported 2026-07-10 from the agent-review-panel pattern per `.vs/audits/harness-landscape-2026-07.md`, re-tiered to Sonnet and re-sized: upstream runs 4–6 panellists; default 3 here, odd for tie-avoidance.
+Ported 2026-07-10 from the agent-review-panel pattern, re-tiered to Sonnet and re-sized: upstream runs 4–6 panellists; default 3 here, odd for tie-avoidance.
 
 Sequencing: in fuzzy mode the panel occupies 5b's slot (5b itself is skipped). In rigorous mode it dispatches in the same batch position — after the Generator, alongside or immediately after the Tester (5a); the Evaluator reads both. Verdict interaction in rigorous mode: a red test suite fails the cycle regardless of panel opinion; a green suite + panel dissent goes to chair adjudication — the panel can sink a green cycle, it can never rescue a red one.
 
@@ -313,7 +313,7 @@ Dispatch N `Agent(subagent_type: "code-reviewer", model: "sonnet")` panellists �
 
 Each panellist gets exactly what the 5b Reviewer gets — `.vs/spec.md`, the original user prompt (pasted by Planner), `.vs/cycle-<N>/diff.patch` — and NOT the Generator's report, the Tester's output, or any other verdict. Each writes `.vs/cycle-<N>/panel/reviewer-<k>.md` (k = 1..N) with the same three sections as 5b (per-criterion assessment / concerns / verdict `pass`|`revise`|`fail`), honouring the run's `--plain`/`--techy` and resolved verbosity. Panellists do NOT touch `tasks.json` — with N concurrent writers that's a race; the chair updates it once after adjudication (Step 6). Under `--TDD`: panellists do not check the trail; the Tester does (§ Step 5a).
 
-**Running under Codex.** Panellists are separate processes, not subagents: `codex-panel run --n N < diff` starts N independent tool-less `codex exec` reviewers, each in a private temp cwd with only the diff and its own nonce on stdin. It prints one JSON object (per-reviewer verdict, summary, findings, usage, plus a tally); the chair still runs the correlated-agreement check below on that JSON, and an incomplete panel exits 1, never a pass. `--verify` is the live isolation proof — it drops `--ephemeral` so each reviewer's rollout persists and can be checked for its own nonce and no sibling's. It needs Martin's per-run yes and leaves those rollouts — diff and nonces — in `~/.codex/sessions`.
+**Running under Codex.** Panellists are separate processes, not subagents: `codex-panel run --n N < diff` starts N independent tool-less `codex exec` reviewers, each in a private temp cwd with only the diff and its own nonce on stdin. It prints one JSON object (per-reviewer verdict, summary, findings, usage, plus a tally); the chair still runs the correlated-agreement check below on that JSON, and an incomplete panel exits 1, never a pass. `--verify` is the live isolation proof — it drops `--ephemeral` so each reviewer's rollout persists and can be checked for its own nonce and no sibling's. It needs the user's per-run yes and leaves those rollouts — diff and nonces — in `~/.codex/sessions`.
 
 ### Correlated-agreement (sycophancy) check — Evaluator-side, mandatory under `--panel`
 

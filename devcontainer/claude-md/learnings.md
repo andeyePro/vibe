@@ -68,7 +68,7 @@ Propose only when ALL four hold:
 1. Behavioural or preference rule, not a project-specific fact.
    - YES: "don't use em dashes"; "lead with the literal command"; "never
      actuate hardware without per-action permission".
-   - NO: "Aqueum's accountant is Jacquelene"; "the merge freeze begins
+   - NO: "the client's accountant is Alex"; "the merge freeze begins
      2026-03-05".
 2. Applies regardless of project: style, communication, anti-patterns, safety
    and writing conventions travel; deadlines, ownership and in-flight task

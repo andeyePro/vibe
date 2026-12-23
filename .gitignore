@@ -15,7 +15,16 @@ site/node_modules/
 site/dist/
 site/.astro/
 
-# /vs per-cycle artifacts (spec.md, progress.md, tasks.json stay tracked)
+# The maintainer's backlog and vibe's own /vs and /vsss work logs are private
+# (2026-12-23). They stay on disk, untracked; CHANGELOG.md is the public record.
+/TODO.md
+/.vs/
+/.vss/
+/GreenPT/
+/docs/xap/
+/web/
+
+# /vs per-cycle artifacts
 .vs/cycle-*/
 
 # /vss + /vsss ephemeral state (.vss/sessions/*.md is the committed audit trail)

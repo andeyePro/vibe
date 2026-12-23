@@ -6,4 +6,4 @@ When a prompt's FIRST whitespace-delimited token is exactly `$vs`, `$vss` or `$v
 
 Flags and the hard-escalate list are unchanged — this alias only changes which literal string invokes the command, never what the command then does.
 
-This is an instructional route, not a deterministic one: it depends on the lead noticing and following it, unlike a `UserPromptSubmit` hook (Martin-gated — see `TODO.md`).
+This is an instructional route, not a deterministic one: it depends on the lead noticing and following it, unlike a `UserPromptSubmit` hook (not built yet).

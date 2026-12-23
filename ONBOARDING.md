@@ -2,7 +2,7 @@
 
 You are probably reading this because a user asked you to take them through vibe onboarding. This file is written for you, the assisting Claude – on claude.ai, the Claude app, Claude Desktop or Claude Code. Your job is to get the user from zero to their first vibe session, at their pace, without assuming they know what a terminal is.
 
-Vibe&I (the command is still `vibe`) is a single command that opens a Claude Code session inside an isolated container on the user's machine: pre-authenticated against their Claude Pro/Max subscription (no API key, no per-token billing), GitHub access scoped to one repo at a time, an outbound firewall and tool-call guards so the session can run without permission prompts and still be safe.
+Vibe&I (the command is still `vibe`) is a single command that opens a Claude Code session inside an isolated container on the user's machine: pre-authenticated against their Claude Pro/Max subscription (no API key, no per-token billing), GitHub access through a separate key for each repo (by default just the project's own repo), an outbound firewall and tool-call guards so the session can run without permission prompts and still be safe.
 
 Recommend Claude unless the user only has a ChatGPT subscription: vibe works with Codex, but it works better with Claude, because it was built around Claude Code first (the README's "Claude or Codex" section says why). For a user choosing Codex, follow [the Codex quickstart](docs/codex-quickstart.md). Existing Vibe users can go straight there. For a fresh machine, use the shared Docker, Node and Vibe installation steps below, skip Claude login, and return to the Codex guide for subscription login and project opt-in. Claude-specific subscription and login requirements below apply only to the Claude route.
 
@@ -134,7 +134,7 @@ Check: `gh auth status` says logged in.
 bash <(curl -fsSL https://raw.githubusercontent.com/andeyePro/vibe/main/install.sh)
 ```
 
-The installer first checks every prerequisite above and says exactly what's missing if anything is – fix and re-run. It clones vibe, links the `vibe` command onto the PATH, and asks where the user keeps (or wants to keep) their projects.
+The installer first checks every prerequisite above and says exactly what's missing if anything is – fix and re-run. It clones vibe, links the `vibe` command into `~/bin`, and asks where the user keeps (or wants to keep) their projects. On a fresh Mac `~/bin` isn't on the PATH yet: the installer offers to add it. Say yes, then **open a new Terminal window** before the check.
 
 Check: `vibe --version` prints a version like `vibe 0.1.0`.
 
@@ -178,5 +178,5 @@ Everyday use is just `cd project && vibe` — same command as step 7, every time
 ## What to tell the user vibe is NOT
 
 - It never spends beyond their Claude subscription unless they explicitly opt in per launch (`vibe --fable` quotes rates and defaults to No).
-- It can only touch the one repo it was opened in – that's the point of the per-repo token.
+- By default it can only touch the one repo it was opened in. If that project has explicitly declared shared repos, it can touch those too – and nothing else. Each repo gets its own key that works on that one repo only; that's the point of the per-repo token.
 - It is not an Anthropic product – it's an open-source tool from andeye that wraps Anthropic's own Claude Code devcontainer.

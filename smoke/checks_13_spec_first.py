@@ -107,7 +107,7 @@ def test_spec_first_flag_docs() -> None:
         'approve with: /vs --approve <task-id>',
         'END the run',
         'No Generator',
-        'Martin\'s edits to `.vs/spec.md` ARE the approved version',
+        'The user\'s edits to `.vs/spec.md` ARE the approved version',
         'never require it byte-identical',
         'never re-run Spec Critic',
         'spec edited at approval',
@@ -1032,7 +1032,6 @@ def test_dollar_prefix_fragment_and_aliases() -> None:
 
     # TODO.md carries a Martin-gated UserPromptSubmit hook line.
     todo_path = REPO / "TODO.md"
-    check("[task051] TODO.md exists", todo_path.exists(), str(todo_path))
     if todo_path.exists():
         todo_text = todo_path.read_text()
         check("[task051] TODO.md contains 'UserPromptSubmit'",

@@ -36,7 +36,7 @@ At the very start of `/vsss`, before any work:
 
 Every iteration appends a full Iter section to the session file (Plan / Files touched / Commit / Outcome / Notes). Final-state line is appended at exit.
 
-The session file is the single canonical audit Martin reviews. There is no separate roll-up index.
+The session file is the single canonical audit the user reviews. There is no separate roll-up index.
 
 ## Resumption protocol (after out-of-tokens halt or interrupted session)
 
@@ -138,7 +138,7 @@ Two corollaries, both of which have caused real multi-hour stalls:
   the summary is what that looked like. Silence fixes nothing either: a silent
   run that stops is equally dead. The rule is **never stop while an exit
   condition below is unmet**.
-- **A question is not an exit condition.** Needing Martin's input on the current
+- **A question is not an exit condition.** Needing the user's input on the current
   area NEVER ends the loop. Write the ask to the project's fromClaude channel
   and move to the next area that needs no input; pick the answer up at a later
   iteration boundary. Waiting is not a state you can occupy — there is no wall
@@ -148,7 +148,7 @@ Two corollaries, both of which have caused real multi-hour stalls:
 **A Stop hook enforces this** (`vsss-stop-guard`, both runtimes): while the run the marker's `owner=` names is live, ending the turn is refused. Three refusals without a new commit let go.
 
 Between iterations, progress belongs in `.vss/sessions/<start-ISO>.md`, not in a
-message to the user — it is durable, it survives an abort, and Martin is not
+message to the user — it is durable, it survives an abort, and the user is not
 watching a live feed anyway. Questions for the user go through § fromto
 channels below — never through stopping.
 
@@ -357,7 +357,7 @@ condition must be the one that ACTUALLY fired: a stop justified by wall-clock,
 window fit, or "the next item needs N cycles" is condition 3, lawful only under
 an explicit `--hours`/`--budget` flag, and
 must never be reported as a perfection gate. "A version shipped", "a natural
-milestone", "I need Martin's input on this bit" and "the context is getting
+milestone", "I need the user's input on this bit" and "the context is getting
 long" are NOT exit conditions; the pull to report at each is how a run dies
 hours early.
 

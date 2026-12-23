@@ -225,7 +225,7 @@ def test_capability_nudge_sends_a_cant_back_once():
         "```\nI can't see the page\n```\nThat quote is from the old log; the new build renders fine.",
         "> I cannot run it\nThat was the user's earlier message; it runs now.",
         "The API can't reach the proxy, so the request timed out.",
-        "I can't reach pi02.local; the Pi looks offline.",
+        "I can't reach pi.local; the Pi looks offline.",
         "I can't test on Windows from here.",
         "You'll need to run the launcher on your Mac: vibe --rebuild",
         "The new hook matches `I can't see` phrases.",

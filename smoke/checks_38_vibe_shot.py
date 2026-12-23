@@ -321,3 +321,15 @@ def test_vibe_shot_native_failure_paths():
         r = _shot(env, "--check")
         check("[vibe-shot] --check: Xcode without an iPhone runtime is NOT reported ready",
               "iOS Simulator: not ready" in r.stderr and "Components" in r.stderr, r.stderr)
+
+
+def test_vibe_shot_screen_permission_probe_binds_the_function():
+    """Live 2026-12-23: JXA's ObjC.import("CoreGraphics") does not expose
+    CGPreflightScreenCaptureAccess, so the call threw, printed nothing, and
+    `--check` said "screen: ready" on a Mac that could not capture. The probe
+    must bind the function before calling it."""
+    src = SHOT.read_text()
+    line = next((l for l in src.splitlines() if l.startswith("screen_permitted()")), "")
+    check("[vibe-shot] screen permission probe binds CGPreflightScreenCaptureAccess before calling it",
+          'ObjC.bindFunction(\\"CGPreflightScreenCaptureAccess\\"' in line
+          and line.index("bindFunction") < line.index("$.CGPreflightScreenCaptureAccess()"), line)

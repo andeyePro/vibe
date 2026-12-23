@@ -213,17 +213,41 @@ def test_version() -> None:
         check("VERSION matches --version output", out == f"vibe {ver}", f"{out!r} vs vibe {ver}")
 
 
-def test_vibe_andeye_page_draft() -> None:
-    print("\n[web/vibe-andeye.md]")
-    check("page exists", WEB_VIBE_ANDEYE_MD.is_file(), str(WEB_VIBE_ANDEYE_MD))
-    if not WEB_VIBE_ANDEYE_MD.is_file():
-        return
-    txt = WEB_VIBE_ANDEYE_MD.read_text()
-    first = txt.splitlines()[0] if txt.splitlines() else ""
-    check("first line is a DRAFT sentinel comment",
-          first.startswith("<!--") and "DRAFT" in first, first)
-    check("sentinel says not for publication",
-          "not for publication" in first.lower(), first)
+def test_private_files_stay_untracked() -> None:
+    """The maintainer's backlog, work logs and drafts left the public repo on
+    2026-12-23; `git add -f` or a lost ignore line must not bring them back."""
+    print("\n[private files stay out of the repo]")
+    private = ["TODO.md", ".vs", ".vss", "GreenPT", "docs/xap", "web"]
+    r = run(["git", "ls-files", "--", *private], cwd=REPO)
+    check("git ls-files works", r.returncode == 0, r.stderr)
+    check("none of them is tracked", r.stdout.strip() == "", r.stdout[:400])
+
+
+def test_install_path_help() -> None:
+    """A fresh macOS account has no ~/bin on PATH: the installer must say so
+    and give the exact fix, and must not edit a profile without a terminal."""
+    print("\n[install.sh: ~/bin not on PATH]")
+    cases = [("/bin/zsh", "Darwin", ".zshrc"), ("/bin/bash", "Darwin", ".bash_profile"),
+             ("/bin/bash", "Linux", ".bashrc")]
+    line = 'export PATH="$HOME/bin:$PATH"'
+    for shell, osname, rcname in cases:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            env = {**os.environ, "HOME": str(tmp), "PATH": _stub_dep_bin(tmp), "SHELL": shell, "VIBE_OS": osname}
+            (tmp / ".vibe").mkdir()
+            (tmp / ".vibe" / "config").write_text(f'VIBE_PROJECTS_DIR="{tmp}/Projects"\n')
+            r = run(["bash", str(INSTALL)], env=env, cwd=REPO)
+            label = f"{shell} on {osname}"
+            check(f"{label}: exit 0", r.returncode == 0, r.stderr)
+            check(f"{label}: names the fix for {rcname}", f"echo '{line}' >> {tmp}/{rcname}" in r.stdout, r.stdout)
+            check(f"{label}: no terminal, so no profile edit", not (tmp / rcname).exists(), "")
+            (tmp / rcname).write_text(line + "\n")
+            r = run(["bash", str(INSTALL)], env=env, cwd=REPO)
+            check(f"{label}: already in the profile -> open a new window",
+                  "Open a new terminal window" in r.stdout and "not on your PATH" not in r.stdout, r.stdout)
+            env["PATH"] = f"{tmp}/bin{os.pathsep}{env['PATH']}"
+            r = run(["bash", str(INSTALL)], env=env, cwd=REPO)
+            check(f"{label}: silent when ~/bin is on PATH", "new terminal window" not in r.stdout, r.stdout)
 
 
 def test_install_preflight() -> None:
@@ -255,9 +279,7 @@ def test_licence_state() -> None:
     check("active LICENSE is MIT", lic.is_file() and "MIT License" in lic.read_text(), "")
     check("AGPL draft removed", not (REPO / "LICENSE-AGPL3-DRAFT").exists(), "")
     check("CLA draft removed", not (REPO / "CLA-DRAFT.md").exists(), "")
-    for name in ("README.md", "CONTRIBUTING.md", "web/vibe-andeye.md"):
-        # web/vibe-andeye.md is a superseded draft slated for deletion at
-        # Martin's word — a missing file is fine, not a crash.
+    for name in ("README.md", "CONTRIBUTING.md"):
         path = REPO / name
         if not path.is_file():
             continue

@@ -19,7 +19,7 @@ and `vibe repos list` (host-side) shows the same status plus anything broken.
   feature-flag seam — whatever `/workspace` already exposes for calling into
   the shared repo — never by importing or pasting the shared repo's
   internals directly into this project's source tree. If no seam exists yet
-  for what you need, that's a design decision for Martin, not something to
+  for what you need, that's a design decision for the user, not something to
   route around by copying.
 - **A `ro` mount means commit/push for that repo happens elsewhere.** If you
   find yourself wanting to edit files under `/repos/<name>`, stop — that

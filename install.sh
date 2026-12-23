@@ -179,6 +179,48 @@ EOF
   echo "  ✓ Wrote $CONFIG_DIR/config"
 fi
 
+# ── Is ~/bin on PATH? ─────────────────────────────────────────────────────────
+# A fresh macOS account has no ~/bin on PATH, so the very first `vibe` would be
+# "command not found". Say so, show the exact line, and add it only on a yes.
+# Silent when ~/bin is already there. Never asks without a terminal.
+path_help() {
+  case ":$PATH:" in *":$BIN_DIR:"*) return 0 ;; esac
+  local rc line reply=""
+  # Literal on purpose: the profile should expand it at login, not now.
+  # shellcheck disable=SC2016
+  line='export PATH="$HOME/bin:$PATH"'
+  case "${SHELL:-}" in
+    */zsh) rc="$HOME/.zshrc" ;;
+    */bash) if [ "$VIBE_OS" = "Darwin" ]; then rc="$HOME/.bash_profile"; else rc="$HOME/.bashrc"; fi ;;
+    *) rc="" ;;
+  esac
+  echo ""
+  if [ -n "$rc" ] && [ -f "$rc" ] && grep -qxF "$line" "$rc"; then
+    echo "  ~/bin is set up in $rc. Open a new terminal window before running vibe."
+    return 0
+  fi
+  echo "  ⚠  $BIN_DIR is not on your PATH yet, so typing 'vibe' won't work."
+  if [ -z "$rc" ]; then
+    echo "     Add $BIN_DIR to your shell's PATH, then open a new terminal window."
+    return 0
+  fi
+  if [ -t 0 ]; then
+    echo "     This line in $rc fixes it:"
+    echo "       $line"
+    read -rp "     Add it now? [Y/n]: " reply || reply="n"
+    case "$reply" in
+      ""|[Yy]*)
+        if printf '\n# Added by the vibe installer\n%s\n' "$line" >> "$rc"; then
+          echo "  ✓ Added to $rc. Open a new terminal window before running vibe."
+          return 0
+        fi
+        ;;
+    esac
+  fi
+  echo "     Run this, then open a new terminal window:"
+  echo "       echo '$line' >> $rc"
+}
+path_help
 
 echo ""
 echo "  Dependencies:"

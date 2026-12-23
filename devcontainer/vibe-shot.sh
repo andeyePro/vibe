@@ -110,7 +110,10 @@ sim_ready() { command -v xcrun >/dev/null 2>&1 && xcrun simctl help >/dev/null 2
 # Screen Recording cannot be approved over SSH; without it screencapture still
 # "succeeds" with wallpaper only. Preflight it when the Mac can say (an error
 # here is "unknown", not "no").
-screen_permitted() { [ "$(osascript -l JavaScript -e "ObjC.import(\"CoreGraphics\"); \$.CGPreflightScreenCaptureAccess()" 2>/dev/null)" != false ]; }
+# JXA does not expose CGPreflightScreenCaptureAccess through ObjC.import alone: without
+# bindFunction the call throws, prints nothing, and the check passed by default (seen live
+# 2026-12-23: --check said "screen: ready" while screencapture could not read the display).
+screen_permitted() { [ "$(osascript -l JavaScript -e "ObjC.import(\"CoreGraphics\"); ObjC.bindFunction(\"CGPreflightScreenCaptureAccess\", [\"bool\", []]); \$.CGPreflightScreenCaptureAccess()" 2>/dev/null)" != false ]; }
 screen_ready() { command -v screencapture >/dev/null 2>&1 && [ "$( (stat -f %Su /dev/console) 2>/dev/null)" = "$(id -un)" ] && screen_permitted; }
 if [ "$mode" = check ]; then
   any=0

@@ -674,7 +674,6 @@ def test_task024_ac10_todo_hardening_item_ticked() -> None:
     confuse a future maintainer into re-doing it."""
     print("\n[task_024 AC10: TODO.md hardening item ticked/removed]")
     todo_md = REPO / "TODO.md"
-    check("[task_024 AC10] TODO.md exists", todo_md.exists(), str(todo_md))
     if todo_md.exists():
         t = todo_md.read_text(encoding="utf-8")
         open_marker = "- [ ] **content-guard scanner: harden `scan_diff_stream` against added-line header spoofing**"
