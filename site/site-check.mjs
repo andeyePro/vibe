@@ -321,7 +321,15 @@ check(`every cast line is a [time, code, data] 3-tuple with code in o/i/m/r and 
 // --- AC3: placeholder advisory — printed (not a failure) only while the
 // cast header carries "placeholder": true; nothing printed when it's absent.
 if (castHeader && castHeader.placeholder) {
-  console.log("advisory: dist/demo/vibe.cast is a synthetic placeholder — awaiting Martin's real recording (see site/demo/record.md)");
+  console.log("advisory: dist/demo/vibe.cast is a synthetic placeholder — awaiting a real recording (see site/demo/record.md)");
+  // While the demo is synthetic, the page must say so wherever it is offered,
+  // and must not claim to show the real thing (launch review, 2026-12-23).
+  const lede = (html.match(/<section[^>]*id="demo"[\s\S]*?<p class="lede"[^>]*>([^<]*)/) || [])[1] || '';
+  const caption = (html.match(/<p class="demo-caption"[^>]*>([^<]*)/) || [])[1] || '';
+  check('placeholder demo: the intro says it is scripted, not a recording', /scripted example, not a recording/i.test(lede));
+  check('placeholder demo: the caption says it is scripted, not a recording', /scripted example, not a recording/i.test(caption));
+  check('placeholder demo: no claim that it shows a real session',
+    !/exactly what vibe does|real shape of a vibe session|watch a session run|drive a session yourself/i.test(html));
 }
 
 // --- AC4: markers.json shape + chip <-> marker mapping ---------------------
@@ -424,6 +432,12 @@ check('marker seek/listen wiring is present (seek({marker...}) and a "marker" ev
   /seek\(\{\s*marker/.test(html) && /addEventListener\(\s*["']marker["']/.test(html));
 check('a chip click before the player has loaded triggers the load then seeks (loadPlayer referenced from the click handler)',
   /function\s+loadPlayer/.test(html) && /loadPlayer\(\)\.then/.test(html) && html.includes('vibeCast.seekChip(id)'));
+
+// 2026-12-23: 14 of 15 demo commands stayed locked for every visitor, because
+// a seek never fires the marker it lands on. seekChip must report it itself.
+check('demo: a chip click reports its own marker, so Launch unlocks the deck',
+  /seek\(\{\s*marker[\s\S]{0,500}?onMarker\(\{\s*label:\s*id\s*\}\)[\s\S]{0,80}?\.play\(\)/.test(html));
+check('hero glow is never wider than the screen', !/120vw/.test(html));
 
 // launch-review 2026-12-18: favicon, share-card metadata, and a 404 page.
 check('favicon linked and shipped', html.includes('rel="icon" href="/favicon.svg"')

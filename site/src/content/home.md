@@ -18,16 +18,16 @@ hero:
   sub_register: Not a developer? We'll email you when Vibe&I arrives as a ready-to-run app.
   sub_andeye: From the maker of Time&I – automatic time tracking for your Mac.
   fineprint: In beta – built on the same open-core values as everything andeye makes.
-  see_demo_label: "▾ watch a session run – click the commands yourself"
+  see_demo_label: "▾ step through a scripted example"
 journey:
   eyebrow: The demo
-  h2: Drive a session yourself
-  lede: Click a command on the left and watch the terminal play out exactly what vibe does. The checklist under each command ticks off as it happens – and clicking again replays it.
+  h2: Step through an example
+  lede: This is a scripted example, not a recording. The commands are real; the project, conversation and numbers are made up. Pick a command to see what it does, step by step. Pick it again to replay it.
   term_title: yourproject — vibe — 96×28
   hint: click a command to run it
   locked_note: run Launch first – everything starts there
   running_note: running…
-  caption: That transcript is the real shape of a vibe session – and this very page shipped from one.
+  caption: Scripted example, not a recording. A real session takes longer, and its output will differ.
   groups:
     - label: Launch
       steps:
@@ -266,7 +266,7 @@ journey:
 who:
   eyebrow: Who it's for
   h2: For developers first
-  lede: Vibe&I is for developers first – but we'd also welcome feedback from non-coding experts who know exactly what they want.
+  lede: Vibe&I is for developers first – but we'd also welcome feedback from non-coding experts who know exactly what they want. You'll need a Mac or Linux machine, Docker or OrbStack, Node, the GitHub CLI, and a Claude Pro or Max plan (or a ChatGPT plan with Codex, if Codex leads).
 status: In beta – built on the same open-core values as everything andeye makes.
 footer: andeye Ltd, Scotland
 ---

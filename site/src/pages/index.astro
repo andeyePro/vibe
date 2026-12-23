@@ -2,7 +2,7 @@
 // vibe.andeye.com — the Watchful treatment, sibling of andeye.com.
 // The centrepiece is an interactive journey: a command deck (every button
 // carrying a visible checklist of the real steps, in launcher order) driving
-// a Ghostty-style terminal that plays out exactly what vibe does. The visitor
+// a Ghostty-style terminal that plays a scripted example. The visitor
 // drives — no autoplay. Checklist items tick as their line lands in the
 // terminal; clicking a command again replays it.
 // Hard rules honoured throughout: hover states change colour ONLY (nothing
@@ -137,7 +137,8 @@ const stepLines = Object.fromEntries(
     top: -140px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(820px, 120vw);
+    /* never wider than the screen: 120vw made phones lay the page out too wide */
+    width: min(820px, 100%);
     height: 620px;
     background: radial-gradient(closest-side, rgba(238, 241, 246, 0.07), rgba(238, 241, 246, 0) 72%);
     pointer-events: none;
@@ -523,7 +524,7 @@ const stepLines = Object.fromEntries(
           <noscript>
             <style>{`#cast { display: none !important; } .static-transcript { display: block !important; }`}</style>
           </noscript>
-          <div class="term-body static-transcript" id="staticTranscript" aria-label="The same session, as static text">
+          <div class="term-body static-transcript" id="staticTranscript" aria-label="The same scripted example, as static text">
             {copy.journey.groups.map((g) => g.steps.map((s) => (
               <div class="stchip">
                 <p class="stchip-label">{s.label}</p>

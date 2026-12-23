@@ -19,7 +19,7 @@ const markersData = JSON.parse(readFileSync(MARKERS_PATH, 'utf8'));
 // there's exactly one place to change it.
 const TERMINAL_FONT_FAMILY = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace';
 ---
-<div class="term-body cast-pane" id="cast" tabindex="0" aria-label="A vibe session, played out as you click">
+<div class="term-body cast-pane" id="cast" tabindex="0" aria-label="A scripted example of a vibe session, played as you click">
   <div class="cast-fallback" id="castFallback">Loading the demo…</div>
 </div>
 
@@ -154,7 +154,13 @@ window.vibeCast = {
     var run = function () {
       var idx = MARKER_INDEX[id];
       if (idx === undefined || !player) return;
-      player.seek({ marker: idx }).then(function () { player.play(); });
+      player.seek({ marker: idx }).then(function () {
+        // Seeking lands exactly ON this chip's marker, and the player only
+        // reports markers it plays ACROSS, so the chip's own marker event
+        // never fires. Without this, "launch" (time 0) never unlocked the deck.
+        onMarker({ label: id });
+        player.play();
+      });
     };
     if (player) { run(); } else { loadPlayer().then(run); }
   },
