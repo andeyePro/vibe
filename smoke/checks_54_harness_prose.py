@@ -332,9 +332,9 @@ def test_hp_ac11_docs_and_gates() -> None:
                       ("--body-max-chars", r"--body-max-chars"), ("--check-argv", r"--check-argv"), ("the Claude transcript importer", r"[Cc]laude")]:
         _check(f"{_T} AC11: docs 'Harness integration' covers {label}", re.search(rx, sn) is not None, rx)
     log = read(_REPO / "CHANGELOG.md")
-    head = log[:60000]
+    head = log  # whole file: a "near the top" window breaks as entries are added
     m = re.search(r"^- \[x\] \*\*[^\n]*task_065[^\n]*", head, re.M) or re.search(r"task_065", head)
-    _check(f"{_T} AC11: CHANGELOG.md has a task_065 entry near the top", m is not None)
+    _check(f"{_T} AC11: CHANGELOG.md has a task_065 entry", m is not None)
     if m:
         entry = head[m.start():m.start() + 6000]
         entry = entry.split("\n- [", 1)[0]

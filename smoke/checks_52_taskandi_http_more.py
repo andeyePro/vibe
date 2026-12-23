@@ -421,7 +421,7 @@ def test_taskandi_http_ac15_docs_and_gates() -> None:
     _check("[taskandi-http] AC15: no unqualified 'only MCP' statement remains",
            not [ln for ln in docs.splitlines() if re.search(r"only (the )?MCP|MCP only", ln, re.I) and not re.search(r"HTTP|descriptor|v2\.2", ln)], "")
     cl = (_REPO / "CHANGELOG.md").read_text()
-    _check("[taskandi-http] AC15: CHANGELOG.md has a task_064 entry", re.search(r"task_064|taskandi-descriptor|v2\.2 HTTP", cl[:20000]) is not None, "")
+    _check("[taskandi-http] AC15: CHANGELOG.md has a task_064 entry", re.search(r"task_064|taskandi-descriptor|v2\.2 HTTP", cl) is not None, "")
     mt = (_REPO / "MANUAL-TESTS.md").read_text()
     i = mt.find("Test 69")
     _check("[taskandi-http] AC15: MANUAL-TESTS.md gains Test 69 (real service through host.docker.internal)",
