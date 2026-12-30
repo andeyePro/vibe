@@ -78,6 +78,8 @@ path-warn:site/demo/*
 # not a credential, and the value is always /usr/local/bin/<script>.sh.
 # Appears in devcontainer/Dockerfile, TODO.md and smoke/checks_16_*.py.
 .*NOPASSWD: /usr/local/bin/[A-Za-z0-9_-]+\.sh.*
+# Same false positive, for the avahi rule: this exact Dockerfile line only.
+^  echo "node ALL=\(root\) NOPASSWD[:] /usr/sbin/avahi-daemon --daemonize --no-drop-root" >> /etc/sudoers\.d/node-firewall && \\$
 # task_042 TODO entry: the well-known cloud-metadata link-local address, named
 # in a security note about which A records the firewall does NOT reject. Not a
 # host this repo talks to.

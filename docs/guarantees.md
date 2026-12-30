@@ -111,10 +111,8 @@ whatever it is given. Two runs at once can't both build it. The refresh command
 takes no arguments and only re-adds the project's own domains.
 
 **Assumed, not proved:** that `sudo`, the kernel's packet filter and Docker do
-their jobs, and that the firewall script starts at all. If it can't be run, the
-container start does not currently stop. One of the three root commands starts
-the network name service (`avahi-daemon`) and accepts any arguments; no way to
-misuse it is known, but it is wider than it needs to be.
+their jobs. If the firewall can't be built, or its script can't run at all, the
+container start fails and vibe removes the container, tries once more, then stops.
 
 **Not guaranteed: the command hooks.** For Claude Code sessions, the hooks that
 run the file and command guards are registered in settings files the agent can

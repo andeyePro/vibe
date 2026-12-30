@@ -354,6 +354,26 @@ def test_guard_model_firewall_every_failure_stays_closed() -> None:
                [r for r in results if r])
 
 
+def test_guard_model_start_command_needs_the_firewall() -> None:
+    """The real postStartCommand, under stubs: a firewall that fails or is
+    missing fails the start; avahi failing does not."""
+    print("\n[guard-model: container start]")
+    cmd = json.loads((REPO / "devcontainer/devcontainer.json").read_text())["postStartCommand"]
+    for fw, avahi, want in ((0, 0, True), (0, 1, True), (1, 0, False), (127, 1, False)):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "sudo").write_text(
+                f'#!/bin/sh\ncase "$1" in *init-firewall.sh) cat >/dev/null; exit {fw};; esac\nexit {avahi}\n')
+            (d / "step").write_text(f'#!/bin/sh\necho x >> "{d}/ran"\n')
+            for f in ("sudo", "step"):
+                (d / f).chmod(0o755)
+            run_cmd = re.sub(r"(?<!sudo )/usr/local/bin/[a-z-]+\.sh", str(d / "step"), cmd)
+            r = subprocess.run(["sh", "-c", run_cmd], capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                               env={"PATH": f"{d}:/usr/bin:/bin", "HOME": td})
+            check(f"[guard-model] firewall rc={fw}, avahi rc={avahi}: start {'succeeds' if want else 'fails'}",
+                  (r.returncode == 0) == want and (d / "ran").exists() == want, r.stderr)
+
+
 def test_guard_model_firewall_two_runs_at_once() -> None:
     print("\n[guard-model: firewall, two runs at once]")
 

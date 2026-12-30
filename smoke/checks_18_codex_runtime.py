@@ -676,7 +676,7 @@ def test_codex_dockerfile_ac6():
         f'echo \'node ALL=(root) {np}: /usr/local/bin/refresh-extra-domains.sh ""\' '
         '>> /etc/sudoers.d/node-firewall && \\',
         'echo "Defaults!/usr/local/bin/refresh-extra-domains.sh env_reset" >> /etc/sudoers.d/node-firewall && \\',
-        f'echo "node ALL=(root) {np}: /usr/sbin/avahi-daemon" >> /etc/sudoers.d/node-firewall && \\',
+        f'echo "node ALL=(root) {np}: /usr/sbin/avahi-daemon --daemonize --no-drop-root" >> /etc/sudoers.d/node-firewall && \\',
         "chmod 0440 /etc/sudoers.d/node-firewall",
     ]
     expected_block = "\n".join("  " + line for line in sudoers_lines)

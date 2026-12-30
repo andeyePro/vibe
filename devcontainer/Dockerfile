@@ -261,7 +261,7 @@ RUN chmod +x /usr/local/bin/init-firewall.sh /usr/local/bin/refresh-extra-domain
   echo "Defaults!/usr/local/bin/init-firewall.sh env_reset" >> /etc/sudoers.d/node-firewall && \
   echo 'node ALL=(root) NOPASSWD: /usr/local/bin/refresh-extra-domains.sh ""' >> /etc/sudoers.d/node-firewall && \
   echo "Defaults!/usr/local/bin/refresh-extra-domains.sh env_reset" >> /etc/sudoers.d/node-firewall && \
-  echo "node ALL=(root) NOPASSWD: /usr/sbin/avahi-daemon" >> /etc/sudoers.d/node-firewall && \
+  echo "node ALL=(root) NOPASSWD: /usr/sbin/avahi-daemon --daemonize --no-drop-root" >> /etc/sudoers.d/node-firewall && \
   chmod 0440 /etc/sudoers.d/node-firewall
 # The gate runs as root under the sqlite_home pin, so anything a future Codex
 # initialises during its probes would land root-owned at the volume's mount

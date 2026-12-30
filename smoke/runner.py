@@ -1373,6 +1373,7 @@ def main() -> int:
     test_guard_model_firewall_second_run_changes_nothing()
     test_guard_model_firewall_every_failure_stays_closed()
     test_guard_model_firewall_two_runs_at_once()
+    test_guard_model_start_command_needs_the_firewall()
 
     print()
     if FAILURES:
