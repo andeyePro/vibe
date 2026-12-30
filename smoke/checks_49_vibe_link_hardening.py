@@ -318,6 +318,10 @@ def test_vl_ac17_rate_limit_fails_closed():
         try:
             demo = fx.repo("demo")
             fx.write_reg(f"demo={demo}\tnoask\n")
+            # Freeze the clock: on a slow machine a late starter could arrive
+            # after the 5 s limit had honestly run out, and launch too.
+            _shim(fx, "date", f'[ "$*" = "+%s" ] && {{ echo {int(time.time())}; exit 0; }}\n'
+                              'for d in /usr/bin/date /bin/date; do [ -x "$d" ] && exec "$d" "$@"; done\nexit 1\n')
             procs = [subprocess.Popen(["bash", str(VIBE), "link", "open", _URL], env=fx.env(), cwd=fx.work,
                                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                      for _ in range(6)]
