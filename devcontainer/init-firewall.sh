@@ -377,6 +377,44 @@ fi
 
 trap fail_closed EXIT
 
+# One build per network namespace, for anyone arriving through sudo.
+#
+# The session user may run this script as root (the container's own start-up
+# does), and sudo passes on whatever arguments it is given. A second run could
+# therefore name extra domains of its own, and even a plain re-run opens egress
+# while it rebuilds; a connection made in that window would outlive it. So the
+# first run claims the namespace, and later runs through sudo change nothing,
+# whether that first run finished, failed closed, or is still going.
+#
+# The claim is a kernel ipset: `ipset create` is atomic, so two runs at once
+# cannot both win; only root can remove it; and it disappears with the
+# namespace, so a container restart builds normally. Root without sudo
+# (`docker exec -u root`, which the session user cannot reach) may still
+# rebuild in place to repair a failed boot. sudo always sets SUDO_UID itself.
+#
+# A new namespace starts at ACCEPT, so DROP with no claim means an earlier run
+# failed before it could even claim: that counts as already set up as well.
+FIREWALL_CLAIM="vibe-firewall-claim"
+_claimed=1
+if [ -n "${SUDO_UID:-}" ] && iptables -S OUTPUT 2>/dev/null | grep -qx -- '-P OUTPUT DROP'; then
+    _claimed=0
+elif ! ipset create "$FIREWALL_CLAIM" hash:net 2>/dev/null; then
+    _claimed=0
+fi
+if [ "$_claimed" = "0" ]; then
+    if [ -n "${SUDO_UID:-}" ]; then
+        # Exiting non-zero re-asserts DROP through the trap, which is a no-op
+        # on a finished firewall and the safe side of any other state.
+        echo "init-firewall: the firewall has already been set up for this container - nothing changed."
+        echo "  The allowlist is read when the container starts. To change or repair it, restart this container from the host."
+        exit 1
+    fi
+    ipset list -n 2>/dev/null | grep -qx "$FIREWALL_CLAIM" || {
+        echo "ERROR: ipset is not usable, so no allowlist can be built"
+        exit 1
+    }
+fi
+
 # Read the postStart-piped token only now, with the fail-closed trap armed.
 if [ -z "${VIBE_FIREWALL_SOURCE_ONLY:-}" ]; then
     _gh_meta_token_from_stdin

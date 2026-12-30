@@ -74,6 +74,7 @@ from smoke.checks_62_taskandi_propose_more import *
 from smoke.checks_63_taskandi_propose_cycle2 import *
 from smoke.checks_64_readme_taskandi import *
 from smoke.checks_65_codex_allow_hardening import *
+from smoke.checks_66_guard_model import *
 
 def main() -> int:
     test_docker_preflight_is_shared_and_mac_start_preserves_target()
@@ -1365,6 +1366,13 @@ def main() -> int:
     test_cx_ac10_not_regular()
     test_cx_ac11_unknown_code_fails_closed()
     test_cx_ac11_source_level()
+    test_guard_model_credential_helper()
+    test_guard_model_files()
+    test_guard_model_push()
+    test_guard_model_firewall_allows_only_the_list()
+    test_guard_model_firewall_second_run_changes_nothing()
+    test_guard_model_firewall_every_failure_stays_closed()
+    test_guard_model_firewall_two_runs_at_once()
 
     print()
     if FAILURES:

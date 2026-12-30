@@ -178,5 +178,5 @@ Everyday use is just `cd project && vibe` — same command as step 7, every time
 ## What to tell the user vibe is NOT
 
 - It never spends beyond their Claude subscription unless they explicitly opt in per launch (`vibe --fable` quotes rates and defaults to No).
-- By default it can only touch the one repo it was opened in. If that project has explicitly declared shared repos, it can touch those too – and nothing else. Each repo gets its own key that works on that one repo only; that's the point of the per-repo token.
+- By default it can only touch the one repo it was opened in. If that project has explicitly declared shared repos, it can touch those too. Each repo gets its own key that works on that one repo only; that's the point of the per-repo token.
 - It is not an Anthropic product – it's an open-source tool from andeye that wraps Anthropic's own Claude Code devcontainer.

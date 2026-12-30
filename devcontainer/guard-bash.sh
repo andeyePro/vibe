@@ -23,29 +23,57 @@ block() {
   exit 2
 }
 
-is_push()     { grep -qE '(^|[[:space:]]|;|&|\|)git[[:space:]]+push([[:space:]]|;|&|\||$)' <<<"$1"; }
-has_force()   { grep -qE '(^|[[:space:]])(-f|--force)([[:space:]]|$)' <<<"$1"; }
-has_lease()   { grep -q 'force-with-lease' <<<"$1"; }
-has_delete()  { grep -qE '(^|[[:space:]])--delete([[:space:]]|$)' <<<"$1"; }
-# Colon-delete refspec: ` :branchname` (space then colon then name). Does NOT
-# match `main:main` (no preceding space) - that's a local:remote refspec.
-has_colondel(){ grep -qE '[[:space:]]:[A-Za-z0-9_][A-Za-z0-9_./-]*([[:space:]]|$)' <<<"$1"; }
+# pushes - every `git push` in the command, one per line, up to the end of that
+# simple command. `git` may carry a path and global options (-C dir, -c k=v,
+# --git-dir=...). Looking only at the push itself means `git push && rm -f x`
+# is not mistaken for a forced push. Quotes and backslashes are dropped from
+# the result, so "--force" and '+main' read as git will see them.
+#
+# This is a seat belt against mistakes, not a boundary: an alias, a script file
+# or a variable gets past any reading of the command text. Branch protection on
+# GitHub is what makes a branch unforceable (docs/guarantees.md).
+_quoted="\"[^\"]*\"|'[^']*'"
+_word="(${_quoted}|[^[:space:];&|\"'])+"
+_git_push_re="(^|[^A-Za-z0-9_.-])git([[:space:]]+(-[Cc]|--(git-dir|work-tree|namespace|config-env))[[:space:]]+${_word}|[[:space:]]+-${_word})*[[:space:]]+[\"']?push([[:space:]\"']|\$)"
+_push_args="(${_quoted}|\\\$\\([^()]*\\)|[<>]&|&>|[^;&|)\"'])*"
+pushes() {
+  local joined=${cmd//\\$'\n'/ }
+  { grep -oE "${_git_push_re}${_push_args}" <<<"$joined" || true; } | tr -d "\"'\\\\"
+}
+
+# --force and -f, alone or bundled (-fu), and a +refspec, which forces that ref
+# even beside --force-with-lease. --force-with-lease alone is the safe form.
+has_force()   { grep -qE '[[:space:]](--force|-[vqnud46]*f[A-Za-z46]*|\+[^[:space:]]+)([[:space:]]|$)' <<<"$1"; }
+# --delete (or git's own abbreviations of it), -d alone or bundled, and an empty
+# source (`:branch`). `main:main` is an ordinary local:remote refspec.
+has_delete()  { grep -qE '[[:space:]](--de[a-z]*|-[vqnuf46]*d[A-Za-z46]*|:[^[:space:]]+)([[:space:]]|$)' <<<"$1"; }
+# --mirror and --prune overwrite or delete every remote branch not held locally.
+has_mirror()  { grep -qE '[[:space:]](--m[a-z]*|--pru[a-z]*)([[:space:]]|$)' <<<"$1"; }
 
 # ── (a) Evaluate git-push violations ─────────────────────────────────────────
 should_block=false
 block_rule=""
 block_msg=""
 
-if is_push "$cmd"; then
-  if has_force "$cmd" && ! has_lease "$cmd"; then
+# Skip the parsing for the many commands that cannot contain a push.
+push_text=""
+case "$cmd" in *git*push*) push_text=$(pushes) ;; esac
+
+if [ -n "$push_text" ]; then
+  if has_force "$push_text"; then
     should_block=true
     block_rule="force-push"
     block_msg="'git push --force' overwrites remote history. Use --force-with-lease."
   fi
-  if has_delete "$cmd" || has_colondel "$cmd"; then
+  if has_delete "$push_text"; then
     should_block=true
     block_rule="branch-delete"
     block_msg="'git push' deleting a remote branch is irreversible for other clones. Confirm intent or delete via the GitHub UI."
+  fi
+  if has_mirror "$push_text"; then
+    should_block=true
+    block_rule="mirror-push"
+    block_msg="'git push --mirror' and '--prune' delete or overwrite every remote branch you don't hold locally. Push the branches you mean by name."
   fi
 fi
 

@@ -1024,6 +1024,8 @@ Covers the 2026-07-29 incident: one transient `curl` failure at container start 
 
 **39c — in-place self-heal (the fix):**
 - [ ] From the fail-closed state left by 39b, re-run the script unmodified: `docker exec -u root <cid> /usr/local/bin/init-firewall.sh`. It must now **succeed** — the post-flush policy reset lets the GitHub fetch through, the allowlist rebuilds, and both verification probes pass. Before task_028 this run could only ever re-fail with `rc=28`.
+- [ ] From inside a session, `sudo /usr/local/bin/init-firewall.sh example.com` prints `the firewall has already been set up` and exits 1; `curl --connect-timeout 5 https://example.com` still fails and `https://api.github.com/zen` still answers. Repairing in place needs `docker exec -u root` from the host, as above
+- [ ] `docker restart <cid>`, then relaunch `vibe`: the firewall builds normally again
 - [ ] Restart Claude in that container and confirm it connects (no `Unable to connect to API (ConnectionRefused)`)
 
 **39d — symptom-to-cause mapping (diagnostic aid):**
